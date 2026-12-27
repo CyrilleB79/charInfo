@@ -1247,14 +1247,15 @@ def speakCharactersProperty(allChars, fct) -> None:
 	spokenChars = []
 	for c in allChars.charList:
 		try:
-			spokenChars.append(fct(c))
+			value = fct(c)
 		except InfoNotFoundError:
-			if config.conf["charInfo"]["replaceMissingValue"]:
-				spokenChars.extend(
-					list(speech.getSpellingSpeech(c.text, locale=None)),
-				)  # zzz None -> faut il changer?
-			else:
-				spokenChars.append(STR_UNDEFINED)
+			value = None
+		if value is not None:
+			spokenChars.append(value)
+		elif config.conf["charInfo"]["replaceMissingValue"]:
+			spokenChars.extend(speech.getSpellingSpeech(c.text, locale=None))
+		else:
+			spokenChars.append(STR_UNDEFINED)
 
 	speech.speak(spokenChars)
 
