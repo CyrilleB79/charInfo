@@ -657,12 +657,7 @@ class Character(object):
 	def getUCEqNameStr(self):
 		if self.UCEqChar is None:
 			return STR_VALUE_NOT_DEFINED
-		names = []
-		for ln in unicodeInfo.langs:
-			n = self.getUCEqNameValue(ln)
-			if n is not None:
-				names.append(n)
-		return " / ".join(names)
+		return self.UCEqChar.getNameStr()
 
 	def getUCEqHexValValue(self):
 		if self.UCEqChar is None:
